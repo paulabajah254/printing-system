@@ -1,0 +1,19 @@
+# Operational data and generated files
+data/
+logs/
+output/
+*.xlsx
+*.xlsm
+*.csv
+*.db
+*.pdf
+*.docx
+!templates/register.docx
+
+# Python and local environment files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*

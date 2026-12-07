@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registration Printing</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">PS</div>
+      <div class="brand-text">
+        <h1>Registration Printing</h1>
+        <p>Banquet forecast &rarr; participant registers</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="date-field">
+        <span>Target date</span>
+        <input type="date" id="targetDate" value="{{ default_date }}" />
+      </label>
+      <button class="btn primary" id="prepareBtn">Prepare batch</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="sourcebar" id="sourcebar">
+      <span class="dot" id="watchDot"></span>
+      <span id="sourceText">Looking for the Banquet Forecast&hellip;</span>
+    </div>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Registers</h2>
+          <p class="muted" id="batchMeta">&nbsp;</p>
+        </div>
+        <div class="panel-tools">
+          <button class="btn ghost" id="selectAll">Select all</button>
+          <button class="btn ghost" id="selectNone">None</button>
+          <button class="btn ghost" id="previewAll">Preview all</button>
+          <button class="btn ghost" id="openFolder">Open folder</button>
+        </div>
+      </div>
+      <div id="notice" class="notice hidden"></div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <section class="panel history">
+      <div class="panel-head"><div><h2>Recent batches</h2></div></div>
+      <div id="history" class="history-list"></div>
+    </section>
+  </main>
+
+  <div class="printbar">
+    <div class="print-settings">
+      <div class="field">
+        <span>Printer</span>
+        <strong id="printerName">{{ printer_name }}</strong>
+        <small id="printerState" class="muted"></small>
+      </div>
+      <div class="field">
+        <span>Sides</span>
+        <select id="duplex">
+          <option value="simplex">One-sided (default)</option>
+          <option value="duplexlong">Two-sided (long edge)</option>
+        </select>
+      </div>
+      <div class="field">
+        <span>Orientation</span>
+        <select id="orientation">
+          <option value="landscape">Landscape</option>
+          <option value="portrait">Portrait</option>
+        </select>
+      </div>
+      <div class="field">
+        <span>Sheets</span>
+        <strong id="sheetCount">0</strong>
+      </div>
+      <div class="field">
+        <span>Schedule</span>
+        <strong id="scheduleText">{{ daily_time }}</strong>
+      </div>
+    </div>
+    <button class="btn print" id="printBtn" disabled>Approve &amp; Print</button>
+  </div>
+
+  <div class="modal hidden" id="modal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Preview</h3>
+        <button class="btn ghost" id="modalClose">Close</button>
+      </div>
+      <iframe id="pdfFrame" title="PDF preview"></iframe>
+    </div>
+  </div>
+
+  <div class="overlay hidden" id="overlay">
+    <div class="spinner"></div>
+    <p id="overlayText">Working&hellip;</p>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

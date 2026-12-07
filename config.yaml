@@ -1,0 +1,45 @@
+# ============================================================
+#  PRINTING SYSTEM - configuration
+#  Edit values here; restart the dashboard to apply.
+# ============================================================
+
+app:
+  host: 0.0.0.0
+  port: 8756
+  open_browser: true
+  log_level: INFO
+
+paths:
+  template: templates/register.docx
+  output_dir: output
+  inbox_dir: data/inbox
+  db: data/printing.db
+  log_dir: logs
+
+source:
+  # Folders scanned for a freshly downloaded Banquet Forecast.
+  # "~" expands to your home folder. Relative paths are from this folder.
+  watch_dirs:
+    - "~/Downloads"
+    - "."
+  extensions: [".xlsx", ".xlsm", ".csv"]
+  poll_seconds: 20          # how often to look for a new download
+  stable_seconds: 3         # wait until the file stops changing
+
+schedule:
+  enabled: true
+  daily_prepare: "15:00"    # build tomorrow's batch automatically
+
+printing:
+  printer: "4th floor"
+  sumatra: "%LOCALAPPDATA%/SumatraPDF/SumatraPDF.exe"
+  paper: "A4"
+  orientation: landscape    # landscape | portrait (used for the PDFs and printer defaults)
+  duplex: "simplex"         # default sides shown in the dashboard
+  copies: 1
+
+register:
+  meeting_suffix: " MEETING"
+  company_upper: true
+  venue_line: "VENUE:  NAIROBI SAFARI CLUB BY SWISS-BELHOTEL"
+  max_rows: 250             # template capacity; more -> extra rows are cloned
